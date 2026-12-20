@@ -1,7 +1,8 @@
 # Financial Analytics MVP
 
-![Dashboard Overview](screenshots/dashboard-overview.png.png)
+![Dashboard Overview](screenshots/dashboard-overview.png)
 
+![DCF Valuation](screenshots/dcf-valuation.png)
 ## About the Project
 
 I developed this project to explore how financial data and analytics can be used to better understand a company's financial performance and valuation. The goal was to build an interactive application that brings together financial statement analysis, historical market data, and valuation modeling in one place.
