@@ -1,4 +1,4 @@
-# Financial Analytics MVP
+**# Financial Analytics MVP
 
 ## About the Project
 
@@ -8,12 +8,12 @@ The application currently uses Apple (AAPL) as its example company, but users ca
 
 ## What It Does
 
-- **Pulls Financial Data:** Retrieves company information, financial statements, and historical stock prices using Yahoo Finance.
-- **Analyzes Financial Performance:** Calculates revenue growth, profit margins, daily stock returns, and historical volatility.
-- **Estimates Company Value:** Uses a simplified five-year Discounted Cash Flow (DCF) model with adjustable assumptions to estimate enterprise value.
-- **Displays Results:** Presents financial metrics, charts, and analysis in an interactive Streamlit dashboard.
-- **Stores Data:** Uses a SQLite database to save company information, financial statements, and historical stock prices.
-- **Exports to Excel:** Allows users to download financial analysis, DCF projections, and historical stock data.
+- Retrieves company information, financial statements, and historical stock prices using Yahoo Finance.
+- Calculates revenue growth, profit margins, daily stock returns, and historical volatility.
+- Uses a simplified five-year Discounted Cash Flow (DCF) model with adjustable assumptions to estimate enterprise value.
+- Presents financial metrics, charts, and analysis in an interactive Streamlit dashboard.
+- Uses a SQLite database to save company information, financial statements, and historical stock prices.
+- Allows users to download financial analysis, DCF projections, and historical stock data.
 
 ## Tools and Technologies
 
@@ -40,3 +40,4 @@ The application currently uses Apple (AAPL) as its example company, but users ca
 ## Notes
 
 This project is a personal learning project and is still a simplified version of a financial analytics application. Financial data comes from Yahoo Finance and may not always be complete or up to date. The DCF model uses assumptions that can be adjusted by the user, so its valuation results should be treated as estimates rather than actual market values or investment recommendations.
+**
