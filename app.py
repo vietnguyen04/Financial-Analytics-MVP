@@ -29,14 +29,202 @@ st.set_page_config(
     layout="wide"
 )
 
+
+# ==================================================
+# VISUAL THEME
+# ==================================================
+
+px.defaults.template = "plotly_dark"
+
+st.markdown("""
+<style>
+    :root {
+        --bg: #0b1220;
+        --panel: #111c2e;
+        --panel-soft: #162338;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #e8eef8;
+        --muted: #91a0b8;
+        --accent: #54a6ff;
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.12), transparent 28%),
+            linear-gradient(180deg, #0b1220 0%, #0d1728 100%);
+        color: var(--text);
+    }
+
+    [data-testid="stHeader"] {
+        background: rgba(11, 18, 32, 0.88);
+    }
+
+    [data-testid="stSidebar"] {
+        background: #0a1322;
+        border-right: 1px solid var(--border);
+    }
+
+    [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+    [data-testid="stSidebar"] label {
+        color: #c5d1e3;
+    }
+
+    .block-container {
+        max-width: 1500px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    h1, h2, h3 {
+        color: #f3f7ff !important;
+        letter-spacing: -0.025em;
+    }
+
+    h2 {
+        padding-top: 0.35rem;
+        margin-bottom: 0.7rem;
+    }
+
+    h3 {
+        font-size: 1.08rem !important;
+    }
+
+    p, li, label, .stCaption {
+        color: #aebbd0;
+    }
+
+    [data-testid="stMetric"] {
+        background: linear-gradient(145deg, #15243a, #101b2d);
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 14px;
+        padding: 18px 20px;
+        min-height: 112px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    [data-testid="stMetricLabel"] {
+        color: #9eacc2 !important;
+        font-size: 0.82rem !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        color: #f4f8ff !important;
+        font-size: 1.7rem !important;
+        font-weight: 700 !important;
+    }
+
+    [data-testid="stMetricDelta"] {
+        font-size: 0.78rem !important;
+    }
+
+    div[data-testid="stPlotlyChart"] {
+        background: rgba(17, 28, 46, 0.72);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 10px 10px 2px 10px;
+    }
+
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .stButton > button, .stDownloadButton > button {
+        border-radius: 9px;
+        border: 1px solid rgba(84, 166, 255, 0.5);
+        background: linear-gradient(135deg, #1d66bd, #174c91);
+        color: white;
+        font-weight: 600;
+        padding: 0.55rem 1rem;
+    }
+
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        border-color: #83bdff;
+        color: white;
+        background: linear-gradient(135deg, #287bd8, #1b5aa8);
+    }
+
+    [data-testid="stSelectbox"] > div,
+    [data-testid="stTextInput"] > div,
+    [data-testid="stNumberInput"] > div {
+        border-radius: 9px;
+    }
+
+    hr {
+        border-color: rgba(148, 163, 184, 0.15);
+        margin: 1.8rem 0;
+    }
+
+    .hero {
+        background: linear-gradient(115deg, rgba(24, 49, 82, 0.96), rgba(15, 29, 49, 0.96));
+        border: 1px solid rgba(84, 166, 255, 0.24);
+        border-radius: 18px;
+        padding: 25px 28px;
+        margin: 0.2rem 0 1.5rem 0;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-eyebrow {
+        color: #7ebaff;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.72rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .hero-title {
+        color: #f4f8ff;
+        font-size: 1.9rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        color: #aebed4;
+        font-size: 0.95rem;
+        margin-top: 9px;
+        margin-bottom: 0;
+    }
+
+    .section-kicker {
+        color: #6fb2ff;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.68rem;
+        font-weight: 700;
+        margin-bottom: -0.35rem;
+    }
+
+    @media (max-width: 700px) {
+        .block-container {
+            padding-top: 1rem;
+        }
+        .hero {
+            padding: 20px;
+        }
+        .hero-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+""", unsafe_allow_html=True)
+
 initialize_database()
 
-st.title("Financial Analytics & Valuation Platform")
-
-st.caption(
-    "Company performance analysis, stock market analytics, "
-    "financial ratios, and discounted cash flow valuation"
-)
+st.markdown("""
+<div class="hero">
+    <div class="hero-eyebrow">Equity research workspace</div>
+    <div class="hero-title">Financial Analytics Platform</div>
+    <p class="hero-subtitle">
+        Company performance · Market analytics · Financial ratios · DCF valuation
+    </p>
+</div>
+""", unsafe_allow_html=True)
 
 
 # ==================================================
@@ -398,7 +586,14 @@ try:
 
         price_chart.update_layout(
             xaxis_title="Date",
-            yaxis_title="Adjusted Closing Price ($)"
+            yaxis_title="Adjusted Closing Price ($)",
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#c8d5e8"),
+            title_font=dict(size=17, color="#f3f7ff"),
+            margin=dict(l=20, r=20, t=55, b=20),
+            hovermode="x unified"
         )
 
         st.plotly_chart(
@@ -415,7 +610,14 @@ try:
 
         return_chart.update_layout(
             xaxis_title="Date",
-            yaxis_title="Cumulative Return (%)"
+            yaxis_title="Cumulative Return (%)",
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            font=dict(color="#c8d5e8"),
+            title_font=dict(size=17, color="#f3f7ff"),
+            margin=dict(l=20, r=20, t=55, b=20),
+            hovermode="x unified"
         )
 
         st.plotly_chart(
@@ -471,7 +673,13 @@ try:
 
     revenue_chart.update_layout(
         xaxis_title="Fiscal Year",
-        yaxis_title="Revenue ($)"
+        yaxis_title="Revenue ($)",
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#c8d5e8"),
+        title_font=dict(size=17, color="#f3f7ff"),
+        margin=dict(l=20, r=20, t=55, b=20)
     )
 
     st.plotly_chart(
@@ -496,7 +704,14 @@ try:
     margin_chart.update_layout(
         xaxis_title="Fiscal Year",
         yaxis_title="Margin (%)",
-        legend_title="Financial Metric"
+        legend_title="Financial Metric",
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#c8d5e8"),
+        title_font=dict(size=17, color="#f3f7ff"),
+        margin=dict(l=20, r=20, t=55, b=20),
+        hovermode="x unified"
     )
 
     st.plotly_chart(
